@@ -1,0 +1,322 @@
+#include <opencv2/core.hpp>
+#include <opencv2/highgui.hpp>
+#include <opencv2/imgcodecs.hpp>
+#include <opencv2/imgproc.hpp>
+
+#include <iostream>
+
+using namespace cv;
+using namespace std;
+
+
+int main(int argc, char** argv)
+{
+//#pragma region 2-channel Matrix
+//
+//    printf("**********************************\n");
+//    printf("***** 2-CHANNEL MATRIX ***********\n");
+//    printf("**********************************\n");
+//
+//    //define Mat object of 2x2 size and type 8-bit unsigned char with 2 channels
+//    Mat M(2, 2, CV_8UC2);
+//
+//    //ASSIGNING VALUES TO MATRIX
+//    M.at<Vec2b>(0, 0)[0] = 0;
+//    M.at<Vec2b>(0, 0)[1] = 0;
+//    M.at<Vec2b>(0, 1)[0] = 1;
+//    M.at<Vec2b>(0, 1)[1] = 1;
+//
+//    M.at<Vec2b>(1, 0)[0] = 3;
+//    M.at<Vec2b>(1, 0)[1] = 3;
+//    M.at<Vec2b>(1, 1)[0] = 4;
+//    M.at<Vec2b>(1, 1)[1] = 4;
+//
+//    //Printing
+//    cout << "Source (M):" << endl;
+//    cout << M << endl;
+//
+//    //looking at each matrix item, which in this case is a 2-dimensional vector
+//    cout << "\n\n...Looping through each matrix item...\n\n";
+//    for (int i = 0; i < M.rows; ++i)
+//    {
+//        for (int j = 0; j < M.cols; ++j)
+//        {
+//            cout << "M.at<Vec2b>(" << i << ", " << j << "): " << M.at<Vec2b>(i, j) << endl;
+//        }//end for
+//    }//end for
+//
+//    //looking at each individual item in the entire matrix. that means
+//    //printing out each matrix item's vector's items.
+//    cout << "\n\n...Now we loop through each element...\n\n";
+//    for (int i = 0; i < M.rows; ++i)
+//    {
+//        for (int j = 0; j < M.cols; ++j)
+//        {
+//            for (int k = 0; k < 2; ++k)
+//            {
+//                cout << "m.at<Vec2b>(" << i << ", " << j << ")[" << k << "]: " << (int)M.at<Vec2b>(i, j)[k] << endl;
+//            }//end for
+//        }//end for
+//    }//end for
+//
+//#pragma endregion
+
+
+
+
+//#pragma region 1-channel Matrix
+//
+//    printf("\n*************************************\n");
+//    printf("*****SWITCHING TO ONE CHANNEL********\n");
+//    printf("*************************************\n");
+//    printf("*************************************\n");
+//    printf("*************************************\n");
+//
+//    //define Mat object of 3x3 size and type 8-bit unsigned char with 1 channels
+//    Mat M2(3, 3, CV_8UC1);
+//
+//
+//    //ASSIGNING VALUES TO MATRIX
+//    M2.at<Vec<uchar, 1>>(0, 0) = 0;
+//    M2.at<Vec<uchar, 1>>(0, 1) = 1;
+//    M2.at<Vec<uchar, 1>>(0, 2) = 1;
+//
+//    M2.at<Vec<uchar, 1>>(1, 0) = 1;
+//    M2.at<Vec<uchar, 1>>(1, 1) = 5;
+//    M2.at<Vec<uchar, 1>>(1, 2) = 5;
+//
+//    M2.at<Vec<uchar, 1>>(2, 0) = 1;
+//    M2.at<Vec<uchar, 1>>(2, 1) = 5;
+//    M2.at<Vec<uchar, 1>>(2, 2) = 8;
+//
+//    //printing new matrix
+//    printf("\n...Printing our matrix...\n");
+//    cout << "Source (M2):" << endl;
+//    cout << M2 << endl;
+//
+//    printf("\n\n********************************************\n");
+//    printf("********************************************\n");
+//    printf("NOW WE STRIP OUR uint VALUES FROM THE MATRIX\n");
+//    printf("INTO A VECTOR OF uint'S\n");
+//    printf("********************************************\n");
+//    printf("********************************************\n");
+//
+//    //a vector to hold our values from the matrix
+//    vector<uint> values;
+//    
+//    //pushing our matrix values into our vector
+//    for (int i = 0; i < M2.rows; ++i)
+//    {
+//        for (int j = 0; j < M2.cols; ++j)
+//        {
+//            uint val = (uint)M2.at<Vec<uchar, 1>>(i, j)[0];
+//
+//            values.push_back(val);
+//        }//end for
+//    }//end for
+//
+//    //now printing the same values out of our vector 'values'
+//    printf("\n...Printing our elements in vector 'values' which were stripped from Matrix...\n");
+//    printf("vector<uint> values:\n%d", values.at(0));
+//    for (size_t i = 1; i < values.size(); ++i)
+//    {
+//        printf(", %d", values.at(i));
+//    }
+//    printf("\n");
+//
+//    printf("\n\n********************************************\n");
+//    printf("********************************************\n");
+//    printf("IN ORDER TO COUNT HOW MANY OF EACH VALU WE HAVE\n");
+//    printf("WE'RE GOING TO MAKE AN ARRAY OF THE SAME SIZE\n");
+//    printf("AS THE VECTOR, AND THEN USE INDICES OF THE ARRAY\n");
+//    printf("AS VALUES, WHICH WE WILL COUNT/INCREMENT\n");
+//    printf("********************************************\n");
+//    printf("********************************************\n");
+//
+//
+//    //an array to hold our values
+//    uint valArray[9] = { 0 };
+//
+//    //looping through vector and using indices of array 'valArray' to count frequency
+//    //of value
+//    for (int i = 0; i < values.size(); i++)
+//    {
+//        uint val2 = values.at(i);
+//        valArray[val2]++;
+//    }
+//
+//    printf("\n...array with values as indices to count/increment...\nuint valArray[9] (which contains counts):\n");
+//    printf("%d", valArray[0]);
+//    for (size_t i = 1; i < 9; ++i)
+//    {
+//        printf(", %d",valArray[i]);
+//    }
+//    printf("\n");
+//
+//    printf("\n\n********************************************\n");
+//    printf("********************************************\n");
+//    printf("NOW WE'LL CREATE A VECTOR TO HOLD FLOATS AND\n");
+//    printf("CAST THE uint OBJECTS FROM OUR ARRAY INTO OUR\n");
+//    printf("VECTOR. WE WILL SOON PUT THIS VECTOR INTO A MAT\n");
+//    printf("OBJECT AND THEN VISUALIZE THE DATA ON A HISTOGRAM.\n");
+//    printf("********************************************\n");
+//    printf("********************************************\n");
+//
+//    vector<float> histogram(9);
+//
+//    for (int i = 0; i < sizeof(valArray) / sizeof(uint); ++i)
+//    {
+//        histogram.at(i) = (float)valArray[i];
+//    }
+//
+//    printf("\n...Now our vector holding float values...\nvector<float> histogram(9):\n");
+//    cout << histogram.at(0);
+//    for (int i = 1; i < histogram.size(); i++)
+//    {
+//        cout << ", " << histogram.at(i);
+//    }
+//    printf("\n");
+//
+//
+//    printf("\n\n********************************************\n");
+//    printf("********************************************\n");
+//    printf("NEXT WE MAKE A MAT OBJECT, GIVING IT THE SIZE OF\n");
+//    printf("OUR VECTOR FOR COL'S, AND 1 ROW, USING 32-BIT\n");
+//    printf("FLOATS WITH 1 CHANNEL (CV_32FC1), AND PASSING\n");
+//    printf("A POINTER TO THE FIRST OBJECT IN OUR VECTOR. WE\n");
+//    printf("USE clone() SO IT LIVES INDEPENDENT OF OUR VECTOR.\n");
+//    printf("********************************************\n");
+//    printf("********************************************\n");
+//
+//    //making Mat object of the size of our vector, giving it a type (32-bit float with 1 channel),
+//    //and giving it a pointer to our first value in the vector. We clone it so it lives
+//    //independently of 'histogram' vector.
+//    Mat g_hist = Mat(Size(histogram.size(), 1), CV_32FC1, (void*)&histogram[0]).clone();
+//    cout << endl << "g_hist (Mat object):" << endl << g_hist << endl << endl;
+//
+//    printf("\n\n********************************************\n");
+//    printf("********************************************\n");
+//    printf("FINALLY, WE MAKE A MAT OBJECT, GIVE IT A SIZE\n");
+//    printf("(WIDTH & HEIGHT), AND CALCULATE A BIN WIDTH BASED\n");
+//    printf("ON NUMBER OF BINS AND THE MAT WIDTH. WE FILL THE\n");
+//    printf("MAT OBJECT WITH unsigned chars, 1 channel, AND 0'S.\n");
+//    printf("WE NORMALIZE g_hist BASED ON THE NEW MAT OBJECT'S\n");
+//    printf("(histImage) HEIGHT (ROWS), USE A NORMALIZATION TYPE,\n");
+//    printf("SPECIFY SAME TYPE OF DATA COMING OUT AS WENT IN\n");
+//    printf("(USING -1), AND OPTIONAL MASK Mat()\n");
+//    printf("********************************************\n");
+//    printf("********************************************\n");
+//
+//    //defining variables for our new Mat object we'll be creating
+//    int histSize = 9;
+//    int hist_w = 515, hist_h = 400;
+//    int bin_w = cvRound((double)hist_w / histSize);
+//
+//    Mat histImage(hist_h, hist_w, CV_8UC1, Scalar(0));
+//
+//    //we normalize old histogram to this new one's dimensions
+//    normalize(g_hist, g_hist, 0, histImage.rows, NORM_MINMAX, -1, Mat());
+//
+//    cout << "\nAt this point, histImage is 515x400 0's...\n";
+//
+//    printf("\n\n********************************************\n");
+//    printf("********************************************\n");
+//    printf("LASTLY, WE DRAW OUR LINE USING THE DATA, AND\n");
+//    printf("THEN SHOW THE HISTOGRAM IN LINE FORM.\n");
+//    printf("********************************************\n");
+//    printf("********************************************\n");
+//
+//    //drawing our line
+//    for (int i = 1; i < histSize; i++)
+//    {
+//        line(histImage, Point(bin_w * (i - 1), hist_h - cvRound(g_hist.at<float>(i - 1))),
+//            Point(bin_w * (i), hist_h - cvRound(g_hist.at<float>(i))),
+//            Scalar(255, 0, 0), 2, 8, 0);
+//    }
+//
+//    imshow("Histogram", histImage);
+//    waitKey();
+//
+//#pragma endregion
+
+
+
+
+#pragma region PracApp To Photo
+
+    printf("\n*************************************\n");
+    printf("******** PRAC APP TIME!! ************\n");
+    printf("*************************************\n");
+    printf("*************************************\n");
+    printf("*************************************\n");
+
+    //parsing an input image and returning an exit failure if it is not loaded correctly
+    CommandLineParser parser(argc, argv, "{@input | aero3.jpg | input image} ");
+    Mat M3 = imread(samples::findFile(parser.get<String>("@input")), IMREAD_GRAYSCALE);
+    if (M3.empty())
+    {
+        return EXIT_FAILURE;
+    }
+
+    //creating a histogram for counting color value frequency from 0-255
+    unsigned int myHistogram[256] = { 0 };
+
+    //looping through image and counting pixel value frequency using 'myHistogram[]'
+    //indices
+    for (int i = 0; i < M3.rows; ++i)
+    {
+        for (int j = 0; j < M3.cols; ++j)
+        {
+            uint pixVal = (uint)M3.at<Vec<uchar, 1>>(i, j)[0];
+            myHistogram[pixVal] += 1;
+        }
+    }
+    
+    //printing our histogram
+    /*printf("myHistogram[i]:\n%d", myHistogram[0]);
+    for (size_t i = 1; i < sizeof(myHistogram)/sizeof(unsigned int); ++i)
+    {
+        printf(", %d", myHistogram[i]);
+    }*/
+
+    //total number of pixels, total count of pixels ('curr'), and new array for equalized values
+    //which will be a lookup table
+    int total = M3.rows * M3.cols;
+    int curr = 0;
+    float new_gray_level[256] = { 0 };
+
+    for (int i = 0; i < 256; ++i)
+    {
+        curr += myHistogram[i];
+
+        //calculating new gray level by converting casting 'curr' to a float,
+        //then multiplying by maximum gray value (255), then dividing by the
+        //total number of pixels, and finally founding the value. We then place
+        //that new value in new_gray_level[i]
+        new_gray_level[i] = round((((float)curr) * 255) / total);
+    }
+
+    //making a clone of the original image. we will use the lookup table of equalized values
+    //to transform this image and compare with the original
+    Mat M3_new = M3.clone();
+
+    //looping through image and using lookup table to reassign old values as new, equalized values
+    for (int i = 0; i < M3_new.rows; ++i)
+    {
+        for (int j = 0; j < M3_new.cols; ++j)
+        {
+            uint pixVal = (uint)M3_new.at<Vec<uchar, 1>>(i, j)[0];
+            M3_new.at<Vec<uchar, 1>>(i, j)[0] = new_gray_level [pixVal];
+        }
+    }
+
+    imshow("Original", M3);
+    imshow("Equalized Histogram", M3_new);
+    waitKey();
+
+#pragma endregion
+
+
+
+
+}//end main
